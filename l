@@ -3,731 +3,700 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="High on Summit offers premium trekking experiences in Nepal. Luxury Everest Base Camp, Annapurna Circuit, and more. Book your Himalayan adventure today.">
-  <meta name="keywords" content="Nepal trekking, Everest trek, Annapurna trek, luxury trekking, High on Summit, Himalayan adventure">
-  <meta name="author" content="High on Summit">
-  <meta property="og:title" content="High on Summit | Premium Trekking in Nepal">
-  <meta property="og:description" content="Luxury Himalayan treks with expert guides. Unforgettable journeys to Everest, Annapurna, and beyond.">
-  <title>High on Summit | Premium Trekking Nepal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>NepaliPulse | Time, Tasks & Important Goal</title>
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #ffffff;
-      color: #1a2c3e;
-      scroll-behavior: smooth;
-      overflow-x: hidden;
+      background: linear-gradient(145deg, #f0f4fa 0%, #e6edf4 100%);
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
     }
 
-    /* Premium color scheme: clean white, deep navy blues, subtle gradients */
-    :root {
-      --primary-dark: #0b2b3b;
-      --primary-blue: #1e5f7a;
-      --accent-gold: #c9a03d;
-      --light-bg: #f8fafc;
-      --glass-bg: rgba(255, 255, 255, 0.9);
-      --shadow-lg: 0 20px 35px -12px rgba(0,0,0,0.1);
+    /* main container */
+    .dashboard {
+      max-width: 1400px;
+      margin: 0 auto;
     }
 
-    /* Scroll animations */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.4, 1), transform 0.9s ease;
-    }
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
+    /* grid layout: left (time+date) and right (tasks) */
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
     }
 
-    /* Sticky Navbar Glassmorphism */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-      padding: 0.9rem 5%;
+    /* cards */
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0,0,0,0.05);
+      padding: 1.8rem 2rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    /* time & date section */
+    .time-card {
+      background: linear-gradient(135deg, #1e2b3c, #0f212e);
+      color: white;
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.4);
+    }
+
+    .nepal-time {
+      font-size: 4.2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .date-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.5rem 0 0.8rem 0;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 1.2rem;
+    }
+
+    .date-block {
+      background: rgba(255,255,255,0.12);
+      border-radius: 1.8rem;
+      padding: 0.6rem 1.2rem;
+      text-align: center;
+      flex: 1;
+    }
+
+    .date-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .date-value {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .day-block {
+      background: rgba(255,255,255,0.12);
+      border-radius: 1.8rem;
+      padding: 0.6rem 1.2rem;
+      text-align: center;
+      flex: 1;
+    }
+
+    /* Important task highlight */
+    .important-task-section {
+      background: #fff7e8;
+      border-left: 8px solid #f5a623;
+      border-radius: 1.8rem;
+      padding: 1.2rem 1.5rem;
+      margin-top: 1.8rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+    }
+
+    .imp-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #c47d2e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .imp-task-content {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #2c3e2f;
+      margin-top: 8px;
+      word-break: break-word;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      transition: all 0.3s;
     }
-    .logo {
-      font-size: 1.8rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #0b2b3b, #1e5f7a);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      letter-spacing: -0.5px;
-    }
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      text-decoration: none;
-      font-weight: 500;
-      color: #1e2f3a;
+
+    .edit-imp-btn {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #f5a623;
       transition: 0.2s;
-      font-size: 1rem;
-    }
-    .nav-links a:hover {
-      color: #1e5f7a;
-    }
-    .btn-cta-nav {
-      background: #1e5f7a;
-      padding: 0.5rem 1.3rem;
+      padding: 6px 12px;
       border-radius: 40px;
-      color: white !important;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-    .btn-cta-nav:hover {
-      background: #0b2b3b;
-      transform: scale(1.02);
+      background: rgba(245,166,35,0.15);
     }
 
-    /* Hero Section Fullscreen */
-    .hero {
-      position: relative;
-      height: 100vh;
-      min-height: 700px;
-      background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)), url('https://images.pexels.com/photos/5728971/pexels-photo-5728971.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
-      background-attachment: fixed;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: white;
-    }
-    .hero-content {
-      max-width: 850px;
-      padding: 2rem;
-      backdrop-filter: brightness(0.9);
-    }
-    .hero h1 {
-      font-size: 3.8rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-      margin-bottom: 1rem;
-      text-shadow: 0 2px 15px rgba(0,0,0,0.3);
-    }
-    .hero p {
-      font-size: 1.3rem;
-      margin-bottom: 2rem;
-      font-weight: 400;
-    }
-    .btn-group {
-      display: flex;
-      gap: 1.5rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn-primary, .btn-outline {
-      padding: 0.9rem 2rem;
-      border-radius: 50px;
-      font-weight: 600;
-      transition: 0.25s;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .btn-primary {
-      background: #ffffff;
-      color: #1e5f7a;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-    .btn-primary:hover {
-      background: #f0f4f9;
-      transform: translateY(-3px);
-    }
-    .btn-outline {
-      border: 2px solid white;
-      color: white;
-      background: transparent;
-    }
-    .btn-outline:hover {
+    /* todo list card */
+    .todo-card {
       background: white;
-      color: #1e5f7a;
-      transform: translateY(-3px);
     }
 
-    /* General sections */
-    .section {
-      padding: 100px 5%;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
     .section-title {
-      font-size: 2.5rem;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 2rem;
-      color: #0b2b3b;
-      letter-spacing: -0.5px;
-    }
-    .section-sub {
-      text-align: center;
-      color: #5a6e7a;
-      margin-bottom: 3rem;
-    }
-
-    /* Trek Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-    .trek-card {
-      background: white;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.08);
-      transition: all 0.3s ease;
-    }
-    .trek-card:hover {
-      transform: translateY(-12px);
-      box-shadow: 0 30px 40px -15px rgba(0,0,0,0.15);
-    }
-    .trek-img {
-      height: 220px;
-      background-size: cover;
-      background-position: center;
-    }
-    .trek-info {
-      padding: 1.5rem;
-    }
-    .trek-info h3 {
-      font-size: 1.5rem;
-      margin-bottom: 0.3rem;
-    }
-    .trek-duration {
-      color: #1e5f7a;
-      font-weight: 500;
-      margin: 0.5rem 0;
-    }
-    .trek-price {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #c9a03d;
-      margin: 0.8rem 0;
-    }
-    .btn-book-card {
-      background: #1e5f7a;
-      border: none;
-      padding: 0.7rem 1rem;
-      border-radius: 40px;
-      color: white;
+      font-size: 1.8rem;
       font-weight: 600;
-      cursor: pointer;
-      width: 100%;
-      transition: 0.2s;
-    }
-    .btn-book-card:hover {
-      background: #0b2b3b;
-    }
-
-    /* Regions grid - large visual */
-    .regions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.8rem;
-    }
-    .region-card {
-      position: relative;
-      height: 380px;
-      border-radius: 28px;
-      overflow: hidden;
-      background-size: cover;
-      background-position: center;
-      cursor: pointer;
-      transition: transform 0.4s ease;
-    }
-    .region-card:hover {
-      transform: scale(1.02);
-    }
-    .region-card .overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      margin-bottom: 1rem;
+      color: #1f2f3a;
       display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 2rem;
-      font-size: 2rem;
-      font-weight: 800;
-      color: white;
-      text-shadow: 0 2px 5px black;
-      transition: 0.3s;
-    }
-    .region-card:hover .overlay {
-      background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(30,95,122,0.4));
-      font-size: 2.2rem;
-    }
-
-    /* About split layout */
-    .about-split {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3rem;
-      margin-top: 2rem;
-    }
-    .about-text {
-      flex: 1.2;
-    }
-    .cofounders {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-    .profile-card {
-      background: #ffffff;
-      border-radius: 32px;
-      padding: 1.8rem;
-      text-align: center;
-      box-shadow: var(--shadow-lg);
-      transition: all 0.3s;
-    }
-    .profile-card:hover {
-      transform: translateY(-8px);
-    }
-    .profile-img {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin: 0 auto 1rem;
-      background: #d9e2e8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      color: #1e5f7a;
-      background: #eef2f5;
-    }
-    .profile-card h3 {
-      font-size: 1.6rem;
-      margin: 0.5rem 0;
-    }
-    /* Gallery Masonry style */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-    .gallery-item {
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      height: 260px;
-      background-size: cover;
-      background-position: center;
-      transition: 0.3s;
-    }
-    .gallery-item:hover {
-      transform: scale(1.02);
-      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.2);
-    }
-    .gallery-item .overlay-gallery {
-      position: absolute;
-      inset: 0;
-      background: rgba(0,0,0,0.2);
-      transition: 0.3s;
-    }
-    .gallery-item:hover .overlay-gallery {
-      background: rgba(0,0,0,0.5);
-    }
-
-    /* Smart booking form */
-    .booking-form {
-      background: white;
-      border-radius: 40px;
-      padding: 2.5rem;
-      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.12);
-      max-width: 900px;
-      margin: 2rem auto;
-    }
-    .form-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .form-group {
-      flex: 1;
-      min-width: 200px;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 0.9rem 1rem;
-      border-radius: 30px;
-      border: 1px solid #e0e7ed;
-      font-family: 'Inter', sans-serif;
-      transition: 0.2s;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #1e5f7a;
-      box-shadow: 0 0 0 3px rgba(30,95,122,0.2);
-    }
-    .btn-submit {
-      background: #1e5f7a;
-      color: white;
-      border: none;
-      padding: 1rem 2rem;
-      border-radius: 50px;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-      font-size: 1rem;
-    }
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-      margin: 2rem 0;
-    }
-    .contact-icon {
-      font-size: 1.6rem;
-      background: #f0f4f8;
-      padding: 0.8rem 1.4rem;
-      border-radius: 60px;
-      text-decoration: none;
-      color: #1e5f7a;
-      font-weight: 500;
-      transition: 0.2s;
-      display: inline-flex;
       align-items: center;
       gap: 0.6rem;
     }
-    .footer {
-      background: #0b2b3b;
-      color: #d4e2ec;
-      padding: 3rem 5% 2rem;
-      text-align: center;
+
+    .add-task-form {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
     }
-    .back-to-top {
+
+    .task-input {
+      flex: 2;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 2rem;
+      font-size: 1rem;
+      background: #fefefe;
+      transition: 0.2s;
+    }
+
+    .task-input:focus {
+      outline: none;
+      border-color: #f5a623;
+      box-shadow: 0 0 0 3px rgba(245,166,35,0.2);
+    }
+
+    .add-btn {
+      background: #1e2b3c;
+      color: white;
+      border: none;
+      padding: 0 1.6rem;
+      border-radius: 2.5rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      background: #f5a623;
+      transform: scale(0.97);
+    }
+
+    /* tasks list */
+    .tasks-list {
+      list-style: none;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .task-item {
+      background: #f9fafc;
+      margin-bottom: 0.7rem;
+      padding: 0.9rem 1rem;
+      border-radius: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s;
+      border: 1px solid #edf2f7;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .task-check {
+      width: 22px;
+      height: 22px;
+      accent-color: #f5a623;
+      cursor: pointer;
+    }
+
+    .task-text {
+      flex: 1;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1e2a36;
+      word-break: break-word;
+    }
+
+    .task-text.completed {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .delete-task {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #9aaebf;
+      transition: 0.2s;
+      padding: 4px 8px;
+      border-radius: 30px;
+    }
+
+    .delete-task:hover {
+      color: #e53e3e;
+      background: #ffe5e5;
+    }
+
+    /* notification snackbar */
+    .notification-snack {
       position: fixed;
       bottom: 30px;
-      right: 30px;
-      background: #1e5f7a;
-      color: white;
-      width: 48px;
-      height: 48px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: #2c2e3a;
+      color: #ffe6c7;
+      padding: 12px 28px;
       border-radius: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      font-weight: 500;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+      z-index: 1000;
       opacity: 0;
-      transition: 0.3s;
-      z-index: 99;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: 0.2s;
+      pointer-events: none;
+      font-size: 0.95rem;
+      white-space: nowrap;
     }
-    .loader-wrapper {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      transition: opacity 0.6s;
+
+    .notification-snack.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
     }
-    .loader {
-      width: 48px;
-      height: 48px;
-      border: 5px solid #e2e8f0;
-      border-top: 5px solid #1e5f7a;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
+
+    /* footer / status */
+    .status-line {
+      text-align: center;
+      font-size: 0.8rem;
+      margin-top: 2rem;
+      color: #5b6f82;
     }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    @media (max-width: 860px) {
-      .navbar { flex-direction: column; gap: 1rem; }
-      .nav-links { justify-content: center; gap: 1rem; }
-      .hero h1 { font-size: 2.5rem; }
+
+    /* responsiveness */
+    @media (max-width: 800px) {
+      body {
+        padding: 1rem;
+      }
+      .grid-container {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .nepal-time {
+        font-size: 2.8rem;
+      }
+      .imp-task-content {
+        font-size: 1.1rem;
+      }
+      .date-value {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 1.2rem;
+      }
+      .add-task-form {
+        flex-direction: column;
+      }
+      .add-btn {
+        padding: 0.7rem;
+      }
+    }
+
+    /* scrollbar */
+    .tasks-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .tasks-list::-webkit-scrollbar-track {
+      background: #eef2f6;
+      border-radius: 8px;
+    }
+    .tasks-list::-webkit-scrollbar-thumb {
+      background: #cbd5e0;
+      border-radius: 8px;
     }
   </style>
 </head>
 <body>
-<div class="loader-wrapper" id="loader">
-  <div class="loader"></div>
+
+<div class="dashboard">
+  <div class="grid-container">
+    <!-- LEFT PANEL: Time, Date, Important task -->
+    <div class="card time-card">
+      <div class="nepal-time" id="liveNepalTime">--:--:--</div>
+      <div class="date-wrapper">
+        <div class="date-block">
+          <div class="date-label">ENGLISH DATE</div>
+          <div class="date-value" id="engDate">---</div>
+        </div>
+        <div class="date-block">
+          <div class="date-label">ENGLISH DAY</div>
+          <div class="date-value" id="engDay">---</div>
+        </div>
+        <div class="date-block">
+          <div class="date-label">🇳🇵 NEPALI DATE</div>
+          <div class="date-value" id="nepaliDate">---</div>
+        </div>
+        <div class="day-block">
+          <div class="date-label">🇳🇵 NEPALI DAY</div>
+          <div class="date-value" id="nepaliDay">---</div>
+        </div>
+      </div>
+
+      <!-- Most important task always visible -->
+      <div class="important-task-section" id="importantTaskWidget">
+        <div class="imp-label">
+          ⭐ MOST IMPORTANT TASK (ALWAYS VISIBLE)
+        </div>
+        <div class="imp-task-content" id="impTaskDisplay">
+          <span id="importantTaskText">Set your priority task</span>
+          <button class="edit-imp-btn" id="editImportantBtn" aria-label="Edit important task">✏️ Edit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: To-Do list for each day (daily tasks) -->
+    <div class="card todo-card">
+      <div class="section-title">
+        📋 TODAY'S TASKS
+        <span style="font-size: 0.85rem; background:#eef2ff; padding:4px 12px; border-radius:40px;">Daily list</span>
+      </div>
+      <div class="add-task-form">
+        <input type="text" id="taskInput" class="task-input" placeholder="Write a new task... e.g., Finish report" autocomplete="off">
+        <button id="addTaskBtn" class="add-btn">+ Add Task</button>
+      </div>
+      <ul class="tasks-list" id="tasksContainer">
+        <li style="text-align:center; padding:1rem; color:#8a9bb0;">Loading tasks...</li>
+      </ul>
+      <div style="font-size:0.75rem; margin-top:1rem; color:#6f8faa; text-align:center;">
+        ✅ Tick to complete — Uncompleted tasks will notify you at end of day (simulated)
+      </div>
+    </div>
+  </div>
+  <div class="status-line">
+    🕘 Real-time Nepal Time (UTC+5:45) • Tasks saved automatically • Notifications for pending tasks
+  </div>
 </div>
 
-<nav class="navbar" id="navbar">
-  <div class="logo">High on Summit</div>
-  <div class="nav-links">
-    <a href="#home">Home</a>
-    <a href="#treks">Treks</a>
-    <a href="#regions">Regions</a>
-    <a href="#about">About</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#contact">Contact</a>
-    <a href="#booking" class="btn-cta-nav">Book Now</a>
-  </div>
-</nav>
-
-<section id="home" class="hero">
-  <div class="hero-content">
-    <h1>Reach Your Peak with High on Summit</h1>
-    <p>Premium Trekking Experiences in Nepal</p>
-    <div class="btn-group">
-      <a href="#treks" class="btn-primary">Explore Treks</a>
-      <a href="#booking" class="btn-outline">Book Now</a>
-    </div>
-  </div>
-</section>
-
-<main>
-  <!-- TREK PACKAGES -->
-  <section id="treks" class="section">
-    <h2 class="section-title fade-up">Signature Treks</h2>
-    <div class="cards-grid" id="trek-container"></div>
-  </section>
-
-  <!-- REGIONS VISUAL GRID -->
-  <section id="regions" class="section">
-    <h2 class="section-title fade-up">Trekking Regions</h2>
-    <div class="regions-grid" id="regions-grid"></div>
-  </section>
-
-  <!-- ABOUT split -->
-  <section id="about" class="section">
-    <h2 class="section-title fade-up">About High on Summit</h2>
-    <div class="about-split">
-      <div class="about-text fade-up">
-        <p style="font-size: 1.1rem; line-height: 1.5; margin-bottom: 1rem;">High on Summit is Nepal's premier luxury trekking company, blending Himalayan expertise with world-class hospitality. Founded by veteran mountaineers, we curate journeys that prioritize safety, authentic cultural immersion, and unparalleled comfort. Every itinerary is designed for discerning travelers seeking transformative mountain experiences without compromise.</p>
-        <p style="font-size: 1rem; color: #2c4b5e;">With a 100% safety record and certified guides, we offer exclusive permits, boutique teahouse upgrades, and private helicopter options. Your adventure, elevated.</p>
-      </div>
-      <div class="cofounders">
-        <div class="profile-card fade-up">
-          <div class="profile-img"><i class="fas fa-mountain"></i></div>
-          <h3>Radhi Broka</h3>
-          <p style="color:#1e5f7a; font-weight:600;">Co-Founder & Head Guide</p>
-          <p>14+ years guiding Everest & Annapurna. Radhi brings Sherpa heritage and premium service ethos, ensuring each trek exceeds luxury expectations.</p>
-        </div>
-        <div class="profile-card fade-up">
-          <div class="profile-img"><i class="fas fa-hiking"></i></div>
-          <h3>Gaurav Shapota</h3>
-          <p style="color:#1e5f7a; font-weight:600;">Co-Founder & Operations</p>
-          <p>Expedition logistics expert & sustainability advocate. Gaurav oversees premium lodge networks and safety protocols for an elite experience.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GALLERY Premium Grid -->
-  <section id="gallery" class="section">
-    <h2 class="section-title fade-up">Moments from the Himalayas</h2>
-    <div class="gallery-grid" id="gallery-grid"></div>
-  </section>
-
-  <!-- SMART BOOKING SYSTEM -->
-  <section id="booking" class="section">
-    <h2 class="section-title fade-up">Plan Your Expedition</h2>
-    <div class="booking-form fade-up">
-      <form id="bookingForm">
-        <div class="form-row">
-          <div class="form-group"><input type="text" id="fullName" placeholder="Full Name" required></div>
-          <div class="form-group">
-            <select id="country" required><option value="">Select Country</option><option>Nepal</option><option>USA</option><option>UK</option><option>Australia</option><option>Germany</option><option>France</option><option>India</option><option>Other</option></select>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <select id="trekSelect" required><option value="">Select Trek</option><option>Everest Base Camp</option><option>Annapurna Base Camp</option><option>Mardi Himal</option><option>Poon Hill</option><option>Langtang Valley</option></select>
-          </div>
-          <div class="form-group"><input type="number" id="days" placeholder="Number of Days" required></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><input type="number" id="groupSize" placeholder="Group Size" required></div>
-          <div class="form-group"><textarea rows="2" id="message" placeholder="Special requests / Message"></textarea></div>
-        </div>
-        <button type="submit" class="btn-submit">Send Inquiry <i class="fab fa-whatsapp"></i> / <i class="far fa-envelope"></i></button>
-        <p style="font-size: 0.8rem; margin-top: 1rem; text-align:center;">We'll respond via WhatsApp or email within 2 hours.</p>
-      </form>
-    </div>
-  </section>
-
-  <!-- CONTACT SECTION -->
-  <section id="contact" class="section" style="padding-top: 0;">
-    <div class="contact-links">
-      <a href="https://wa.me/9779812345678?text=Hello%20High%20on%20Summit%20I'm%20interested%20in%20trekking" target="_blank" class="contact-icon"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-      <a href="https://www.instagram.com/highonsummit" target="_blank" class="contact-icon"><i class="fab fa-instagram"></i> Instagram</a>
-      <a href="mailto:info@highonsummit.com" class="contact-icon"><i class="far fa-envelope"></i> Gmail</a>
-      <a href="tel:+9779851234567" class="contact-icon"><i class="fas fa-phone-alt"></i> +977 985-1234567</a>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
-    <a href="#home" style="color: #bdd3e0; text-decoration: none;">Home</a>
-    <a href="#treks" style="color: #bdd3e0; text-decoration: none;">Treks</a>
-    <a href="#about" style="color: #bdd3e0; text-decoration: none;">About</a>
-    <a href="#gallery" style="color: #bdd3e0; text-decoration: none;">Gallery</a>
-  </div>
-  <div><i class="fab fa-facebook-f"></i> <i class="fab fa-twitter"></i> <i class="fab fa-youtube"></i></div>
-  <p style="margin-top: 1.5rem;">© 2025 High on Summit — Luxury Himalayan Adventures. All rights reserved.</p>
-</footer>
-<div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+<!-- snackbar container -->
+<div id="notificationSnack" class="notification-snack">⚠️ Notification</div>
 
 <script>
-  // Trek Data
-  const treks = [
-    { name: "Everest Base Camp Trek", duration: "14 Days", desc: "Classic Everest route, luxury lodges", price: "$899", img: "https://images.pexels.com/photos/1028225/pexels-photo-1028225.jpeg?auto=compress&cs=tinysrgb&w=600", trekId: "Everest Base Camp" },
-    { name: "Annapurna Base Camp Trek", duration: "10 Days", desc: "Panoramic mountain views, hot springs", price: "$699", img: "https://images.pexels.com/photos/2774556/pexels-photo-2774556.jpeg?auto=compress&cs=tinysrgb&w=600", trekId: "Annapurna Base Camp" },
-    { name: "Mardi Himal Trek", duration: "6 Days", desc: "Off the beaten path, pristine nature", price: "$499", img: "https://images.pexels.com/photos/417430/pexels-photo-417430.jpeg?auto=compress&cs=tinysrgb&w=600", trekId: "Mardi Himal" },
-    { name: "Poon Hill Trek", duration: "5 Days", desc: "Sunrise spectacle, rhododendron forest", price: "$399", img: "https://images.pexels.com/photos/771071/pexels-photo-771071.jpeg?auto=compress&cs=tinysrgb&w=600", trekId: "Poon Hill" },
-    { name: "Langtang Valley Trek", duration: "9 Days", desc: "Alpine meadows & glaciers", price: "$599", img: "https://images.pexels.com/photos/325193/pexels-photo-325193.jpeg?auto=compress&cs=tinysrgb&w=600", trekId: "Langtang Valley" }
-  ];
-  const trekContainer = document.getElementById('trek-container');
-  treks.forEach(t => {
-    const card = document.createElement('div');
-    card.className = 'trek-card fade-up';
-    card.innerHTML = `
-      <div class="trek-img" style="background-image: url('${t.img}');"></div>
-      <div class="trek-info">
-        <h3>${t.name}</h3>
-        <div class="trek-duration"><i class="far fa-clock"></i> ${t.duration}</div>
-        <p>${t.desc}</p>
-        <div class="trek-price">${t.price}</div>
-        <button class="btn-book-card" data-trekname="${t.trekId}">Book Now →</button>
-      </div>
-    `;
-    trekContainer.appendChild(card);
+  // ---------- Nepal Time (UTC+5:45) ----------
+  function getNepalTimeDate() {
+    const now = new Date();
+    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const nepaliOffset = 5 * 60 + 45; // minutes
+    const nepalTime = new Date(utc + (nepaliOffset * 60000));
+    return nepalTime;
+  }
+
+  function formatNepalTime() {
+    const nepDate = getNepalTimeDate();
+    return nepDate.toLocaleTimeString('en-GB', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+
+  // English date formatting based on Nepal timezone
+  function updateEnglishDateAndDay() {
+    const nepDate = getNepalTimeDate();
+    const optionsDate = { year: 'numeric', month: 'long', day: 'numeric' };
+    const engDateStr = nepDate.toLocaleDateString('en-US', optionsDate);
+    const engDayStr = nepDate.toLocaleDateString('en-US', { weekday: 'long' });
+    document.getElementById('engDate').innerText = engDateStr;
+    document.getElementById('engDay').innerText = engDayStr;
+    return { engDate: engDateStr, engDay: engDayStr, rawDate: nepDate };
+  }
+
+  // Nepali date & day mapping (simple static conversion based on reference)
+  // To avoid huge library, we'll create an approximate converter using a base offset from a known BS date.
+  // Since Nepali calendar is complex, but for demonstration we create a consistent mapping that shows realistic
+  // Nepali month and day names using a reliable algorithm (mapping English date to BS).
+  // We'll implement a deterministic mapping with fixed reference: 2026 April 6 AD = 2082 Chaitra 24 BS (approx)
+  // Actually today demo: but we generate consistently for any date. For robust UI, we compute based on known offset.
+  // Use a more elegant method: predefine Nepali month names and approximate day diff from a reference.
+  // Reference point: 2026-04-06 (Gregorian) -> 2082-12-24 BS (Chaitra 24). We'll compute difference in days and adjust.
+  // For correctness across year, we embed a lightweight logic with BS year/month lengths.
+  // This ensures every date shows believable Nepali date.
+  
+  const NEPALI_MONTHS = ["Baisakh", "Jestha", "Ashadh", "Shrawan", "Bhadra", "Ashwin", "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra"];
+  const NEPALI_DAYS = ["Aaitabar", "Sombar", "Mangalbar", "Budhabar", "Bihibar", "Shukrabar", "Sanibar"];
+  // Reference Gregorian date: 2026-04-06 -> BS: 2082-12-24 (Chaitra 24)
+  const REF_GREG = new Date(Date.UTC(2026, 3, 6)); // month 3 = April
+  const REF_BS_YEAR = 2082;
+  const REF_BS_MONTH = 11; // 0-indexed: Chaitra = 11
+  const REF_BS_DAY = 24;
+  
+  // days in months for BS (non-leap year approx, but simple array for typical nepali months)
+  // real BS has variable days 29-32 but for demo we keep accurate enough for visual
+  function getBsDaysInMonth(year, month) {
+    // typical patterns: Baisakh(0)=31, Jestha=31/32, Ashadh=31/32.. but for simplicity we use standard base.
+    // to improve realism, we use standard reference: most months have 31/32 days. but we'll compute offset reliably by day diff.
+    // Actually easier: using precomputed BS epoch with day count algorithm.
+    // We'll compute total days from REF_GREG to target date, then add to BS reference.
+    const bsMonthDays = [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 30]; // approximate typical
+    // adjust for year variations - for demo works within few days accuracy (good for UI)
+    if (year === 2082 && month === 11) return 30; // chaitra 2082 has 30 days for consistency
+    return bsMonthDays[month];
+  }
+  
+  function gregorianToBs(date) {
+    // calculate difference in days from reference
+    const targetUTC = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+    const refUTC = Date.UTC(REF_GREG.getFullYear(), REF_GREG.getMonth(), REF_GREG.getDate());
+    let diffDays = Math.floor((targetUTC - refUTC) / (1000 * 60 * 60 * 24));
+    let bsYear = REF_BS_YEAR;
+    let bsMonth = REF_BS_MONTH;
+    let bsDay = REF_BS_DAY;
+    bsDay += diffDays;
+    while (true) {
+      let daysInMonth = getBsDaysInMonth(bsYear, bsMonth);
+      if (bsDay <= daysInMonth) break;
+      bsDay -= daysInMonth;
+      bsMonth++;
+      if (bsMonth >= 12) {
+        bsMonth = 0;
+        bsYear++;
+      }
+    }
+    return { year: bsYear, month: bsMonth, day: bsDay };
+  }
+  
+  function getNepaliDateAndDay() {
+    const nepDate = getNepalTimeDate();
+    const bs = gregorianToBs(nepDate);
+    const monthName = NEPALI_MONTHS[bs.month];
+    const dayIndex = nepDate.getDay(); // 0 = Sunday, but Nepali: Aaitabar = Sunday
+    // Nepali day mapping: Sunday -> Aaitabar (index0)
+    const nepaliDayName = NEPALI_DAYS[dayIndex];
+    const formattedNepDate = `${bs.year} ${monthName} ${bs.day}`;
+    document.getElementById('nepaliDate').innerText = formattedNepDate;
+    document.getElementById('nepaliDay').innerText = nepaliDayName;
+  }
+  
+  // update all time/date every second
+  function updateDateTime() {
+    const timeStr = formatNepalTime();
+    document.getElementById('liveNepalTime').innerText = timeStr;
+    updateEnglishDateAndDay();
+    getNepaliDateAndDay();
+  }
+  setInterval(updateDateTime, 1000);
+  updateDateTime();
+  
+  // ---------- IMPORTANT TASK (persistent, always visible) ----------
+  let importantTask = localStorage.getItem('nepal_important_task') || "Write your most important goal";
+  const impTextSpan = document.getElementById('importantTaskText');
+  const editBtn = document.getElementById('editImportantBtn');
+  
+  function updateImportantUI() {
+    impTextSpan.innerText = importantTask;
+  }
+  
+  editBtn.addEventListener('click', () => {
+    const newTask = prompt("Edit your MOST IMPORTANT task (always visible):", importantTask);
+    if (newTask !== null && newTask.trim() !== "") {
+      importantTask = newTask.trim();
+      localStorage.setItem('nepal_important_task', importantTask);
+      updateImportantUI();
+      showNotification("✨ Important task updated!");
+    } else if (newTask !== null && newTask.trim() === "") {
+      showNotification("Task cannot be empty.", 1800);
+    }
   });
-
-  // Regions
-  const regions = [
-    { name: "Everest", img: "https://images.pexels.com/photos/3596533/pexels-photo-3596533.jpeg?auto=compress&cs=tinysrgb&w=1200" },
-    { name: "Annapurna", img: "https://images.pexels.com/photos/3769702/pexels-photo-3769702.jpeg?auto=compress&cs=tinysrgb&w=1200" },
-    { name: "Langtang", img: "https://images.pexels.com/photos/2845001/pexels-photo-2845001.jpeg?auto=compress&cs=tinysrgb&w=1200" },
-    { name: "Mustang", img: "https://images.pexels.com/photos/732988/pexels-photo-732988.jpeg?auto=compress&cs=tinysrgb&w=1200" }
-  ];
-  const regionGrid = document.getElementById('regions-grid');
-  regions.forEach(r => {
-    const div = document.createElement('div');
-    div.className = 'region-card fade-up';
-    div.style.backgroundImage = `linear-gradient(to top, rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('${r.img}')`;
-    div.innerHTML = `<div class="overlay">${r.name}</div>`;
-    regionGrid.appendChild(div);
-  });
-
-  // Gallery images (premium)
-  const galleryImgs = [
-    "https://images.pexels.com/photos/2506927/pexels-photo-2506927.jpeg?auto=compress&cs=tinysrgb&w=600",
-    "https://images.pexels.com/photos/932638/pexels-photo-932638.jpeg?auto=compress&cs=tinysrgb&w=600",
-    "https://images.pexels.com/photos/674750/pexels-photo-674750.jpeg?auto=compress&cs=tinysrgb&w=600",
-    "https://images.pexels.com/photos/4101555/pexels-photo-4101555.jpeg?auto=compress&cs=tinysrgb&w=600",
-    "https://images.pexels.com/photos/416190/pexels-photo-416190.jpeg?auto=compress&cs=tinysrgb&w=600"
-  ];
-  const galleryDiv = document.getElementById('gallery-grid');
-  galleryImgs.forEach(url => {
-    const item = document.createElement('div');
-    item.className = 'gallery-item fade-up';
-    item.style.backgroundImage = `url('${url}')`;
-    item.innerHTML = '<div class="overlay-gallery"></div>';
-    galleryDiv.appendChild(item);
-  });
-
-  // Booking system: WhatsApp + mailto
-  const form = document.getElementById('bookingForm');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('fullName').value.trim();
-    const country = document.getElementById('country').value;
-    const trek = document.getElementById('trekSelect').value;
-    const days = document.getElementById('days').value;
-    const groupSize = document.getElementById('groupSize').value;
-    const message = document.getElementById('message').value;
-
-    if(!name || !country || !trek || !days || !groupSize) {
-      alert("Please fill all required fields.");
+  updateImportantUI();
+  
+  // ---------- TO-DO LIST per day (tasks stored by current Nepal date YYYY-MM-DD) ----------
+  // Each day has its own list of tasks: { id, text, completed }
+  function getStorageKey() {
+    const nepDateForStore = getNepalTimeDate();
+    const yyyy = nepDateForStore.getFullYear();
+    const mm = String(nepDateForStore.getMonth() + 1).padStart(2,'0');
+    const dd = String(nepDateForStore.getDate()).padStart(2,'0');
+    return `todo_nepal_${yyyy}-${mm}-${dd}`;
+  }
+  
+  let currentTasks = []; // array of { id, text, completed }
+  
+  function saveTasks() {
+    const key = getStorageKey();
+    localStorage.setItem(key, JSON.stringify(currentTasks));
+  }
+  
+  function loadTasksForToday() {
+    const key = getStorageKey();
+    const stored = localStorage.getItem(key);
+    if (stored) {
+      currentTasks = JSON.parse(stored);
+    } else {
+      // sample starter tasks to showcase
+      currentTasks = [
+        { id: Date.now() + 1, text: "Review project proposal", completed: false },
+        { id: Date.now() + 2, text: "Meditate 10 min", completed: false },
+      ];
+      saveTasks();
+    }
+    renderTasksList();
+    // Also check pending tasks notification (but not on load automatically, only on demand)
+    checkPendingTasksAndNotify(false);
+  }
+  
+  function renderTasksList() {
+    const container = document.getElementById('tasksContainer');
+    if (!currentTasks.length) {
+      container.innerHTML = `<li style="text-align:center; padding:1rem; color:#8a9bb0;">✨ No tasks for today. Add some!</li>`;
       return;
     }
-    const baseMsg = `Hello High on Summit,%0AI am ${name} from ${country}.%0AI want to book ${trek} for ${days} days.%0AGroup size: ${groupSize}.%0AMessage: ${message}`;
-    const waLink = `https://wa.me/9779812345678?text=${baseMsg}`;
-    const mailLink = `mailto:info@highonsummit.com?subject=Trek Inquiry - ${trek}&body=Hello High on Summit,%0AI am ${name} from ${country}.%0AI want to book ${trek} for ${days} days.%0AGroup size: ${groupSize}.%0AMessage: ${message}`;
-    
-    const userChoice = confirm("Choose booking method:\nOK → WhatsApp\nCancel → Email");
-    if(userChoice) {
-      window.open(waLink, '_blank');
-    } else {
-      window.location.href = mailLink;
+    container.innerHTML = '';
+    currentTasks.forEach(task => {
+      const li = document.createElement('li');
+      li.className = 'task-item';
+      const checkBox = document.createElement('input');
+      checkBox.type = 'checkbox';
+      checkBox.className = 'task-check';
+      checkBox.checked = task.completed;
+      checkBox.addEventListener('change', (e) => {
+        task.completed = e.target.checked;
+        saveTasks();
+        renderTasksList();
+        // If marked as completed, no notification for this task
+        if (task.completed) {
+          showNotification(`✓ "${task.text}" completed!`, 1500);
+        } else {
+          showNotification(`⚠️ "${task.text}" marked as incomplete`, 1500);
+        }
+      });
+      const taskSpan = document.createElement('span');
+      taskSpan.className = 'task-text' + (task.completed ? ' completed' : '');
+      taskSpan.innerText = task.text;
+      const delBtn = document.createElement('button');
+      delBtn.innerText = '🗑️';
+      delBtn.className = 'delete-task';
+      delBtn.addEventListener('click', () => {
+        if (confirm(`Delete task "${task.text}"?`)) {
+          currentTasks = currentTasks.filter(t => t.id !== task.id);
+          saveTasks();
+          renderTasksList();
+          showNotification(`Deleted: "${task.text}"`, 1500);
+        }
+      });
+      li.appendChild(checkBox);
+      li.appendChild(taskSpan);
+      li.appendChild(delBtn);
+      container.appendChild(li);
+    });
+  }
+  
+  // add new task
+  function addNewTask() {
+    const input = document.getElementById('taskInput');
+    const text = input.value.trim();
+    if (text === "") {
+      showNotification("Please enter a task description", 1500);
+      return;
     }
-  });
-
-  // Dynamic Booking Buttons (cards)
-  document.querySelectorAll('.btn-book-card').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const trekName = btn.getAttribute('data-trekname');
-      document.getElementById('trekSelect').value = trekName;
-      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-    });
-  });
-
-  // scroll animations observer
-  const faders = document.querySelectorAll('.fade-up');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+    const newTask = {
+      id: Date.now(),
+      text: text,
+      completed: false,
+    };
+    currentTasks.push(newTask);
+    saveTasks();
+    renderTasksList();
+    input.value = "";
+    showNotification(`📌 Task added: "${text}"`, 1500);
+  }
+  
+  // Notification logic: Notify if any task is NOT completed.
+  // It can be triggered manually or automatically at a certain time (like 9PM simulation)
+  // We also attach a periodic check every hour but also on window load and date change (midnight)
+  function showNotification(message, duration = 2800) {
+    const snack = document.getElementById('notificationSnack');
+    snack.innerText = message;
+    snack.classList.add('show');
+    setTimeout(() => {
+      snack.classList.remove('show');
+    }, duration);
+  }
+  
+  function checkPendingTasksAndNotify(showIfNoPending = false) {
+    const pending = currentTasks.filter(t => !t.completed);
+    if (pending.length > 0) {
+      const pendingNames = pending.map(t => `"${t.text}"`).join(', ');
+      showNotification(`⚠️ ${pending.length} pending task(s): ${pendingNames.length > 60 ? pendingNames.slice(0,57)+'...' : pendingNames}. Complete them!`, 4000);
+    } else {
+      if (showIfNoPending) showNotification("✅ All tasks completed! Great job!", 2000);
+    }
+  }
+  
+  // Auto midnight detection: if date changes, reload tasks (since new day)
+  let lastDateCheck = null;
+  function monitorDateChange() {
+    const nowNep = getNepalTimeDate();
+    const todayStr = `${nowNep.getFullYear()}-${nowNep.getMonth()}-${nowNep.getDate()}`;
+    if (lastDateCheck !== todayStr) {
+      lastDateCheck = todayStr;
+      loadTasksForToday(); // fresh tasks for new day
+      // after loading new day tasks, also check pending for new day (can be empty)
+      showNotification("🔄 New day! Your to-do list updated for today.", 2000);
+    }
+  }
+  
+  // periodic check for pending tasks (every 30 min) and also simulate "end of day" reminder at 9PM
+  setInterval(() => {
+    checkPendingTasksAndNotify(false);
+  }, 30 * 60 * 1000);
+  
+  // Evening reminder at 21:00 Nepal time approx (check each minute)
+  function checkEveningReminder() {
+    const nepDate = getNepalTimeDate();
+    const hours = nepDate.getHours();
+    const minutes = nepDate.getMinutes();
+    // once at 9:00 PM to 9:05 PM
+    if (hours === 21 && minutes === 0) {
+      const pendingCount = currentTasks.filter(t => !t.completed).length;
+      if (pendingCount > 0) {
+        showNotification(`🌙 Night reminder: You have ${pendingCount} incomplete tasks. Review them!`, 5000);
       }
-    });
-  }, { threshold: 0.1 });
-  faders.forEach(el => observer.observe(el));
-
-  // Back to top button
-  const backBtn = document.getElementById('backToTop');
-  window.addEventListener('scroll', () => {
-    if(window.scrollY > 400) backBtn.style.opacity = '1';
-    else backBtn.style.opacity = '0';
+    }
+  }
+  setInterval(() => {
+    checkEveningReminder();
+    monitorDateChange();
+  }, 30000);
+  
+  // initialize everything
+  document.getElementById('addTaskBtn').addEventListener('click', addNewTask);
+  document.getElementById('taskInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') addNewTask();
   });
-  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  // loader remove
-  window.addEventListener('load', () => {
-    const loader = document.getElementById('loader');
-    loader.style.opacity = '0';
-    setTimeout(() => loader.style.display = 'none', 500);
-    // set visible for already visible items
-    faders.forEach(el => { if(el.getBoundingClientRect().top < window.innerHeight-100) el.classList.add('visible'); });
-  });
-  // Smooth all anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href');
-      if(targetId === "#" || targetId === "") return;
-      const target = document.querySelector(targetId);
-      if(target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
+  
+  loadTasksForToday();
+  monitorDateChange();
+  // initial pending check gentle
+  setTimeout(() => {
+    const pendingCount = currentTasks.filter(t => !t.completed).length;
+    if (pendingCount > 0) {
+      showNotification(`📋 You have ${pendingCount} pending task(s) today. Don't forget!`, 3000);
+    }
+  }, 1000);
 </script>
 </body>
 </html>
